@@ -709,6 +709,34 @@ main#content figure.small-image img {
   margin: 0 auto;
 }
 
+/* Photo gallery shortcode: two-up grid, shared 3:2 crop */
+main#content .gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+
+main#content .gallery figure {
+  margin: 0;
+}
+
+main#content .gallery figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+main#content .gallery figure.wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 480px) {
+  main#content .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
 main#content figure figcaption {
   font-size: 0.7em;
   font-style: normal;

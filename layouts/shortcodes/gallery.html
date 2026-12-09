@@ -1,0 +1,8 @@
+{{/* Two-up photo grid. Wrap {{< img >}} shortcodes:
+     {{< gallery >}}
+     {{< img src="images/a.jpg" alt="…" sizes="(min-width: 35em) 360px, 50vw" >}}
+     {{< img src="images/b.jpg" alt="…" sizes="(min-width: 35em) 360px, 50vw" >}}
+     {{< /gallery >}}
+   Images are cropped to a shared 3:2 frame so each row lines up.
+   Add class="wide" to an img to span the full row. */}}
+<div class="gallery">{{ .Inner }}</div>
