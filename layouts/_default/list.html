@@ -33,6 +33,13 @@
 				{{ range $recentPosts }} {{ .Render "li" }}{{- end }}
 			</ul>
 		{{- end -}}
+		{{- /* The current year has no archive link until it ends, so when it has
+		     more posts than fit above, link to its year page. */ -}}
+		{{- $curYear := now.Format "2006" -}}
+		{{- $curYearPages := where (where .Site.RegularPages "Section" "blog") "File.Dir" (printf "blog/%s/" $curYear) -}}
+		{{- if gt (len $curYearPages) (len $recentPosts) -}}
+			<p class="all-year-posts"><a href="/blog/{{ $curYear }}/">See all {{ len $curYearPages }} posts from {{ $curYear }} →</a></p>
+		{{- end -}}
 	{{- else -}}
 		{{- /* Year archive: show only posts from the year in the URL */ -}}
 		{{- $year := .File.Dir | replaceRE "blog/([0-9]+)/" "$1" -}}
